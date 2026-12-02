@@ -37,7 +37,7 @@ async def _(micropip, sys):
 
     from nuclei.client import NucleiClient
 
-    from baec.measurements.io.basetime.bucket import BaseTimeBucket
+    from baec.measurements.io.basetime.bucket import BasetimeBucket
     from baec.measurements.io.basetime.credentials import BasetimeCredentials
     from baec.measurements.measured_settlement_series import (
         MeasuredSettlementSeries,
@@ -50,7 +50,7 @@ async def _(micropip, sys):
     )
 
     return (
-        BaseTimeBucket,
+        BasetimeBucket,
         BasetimeCredentials,
         FitCoreModel,
         FitCoreModelGenerator,
@@ -113,9 +113,9 @@ def _(BasetimeCredentials, aws_access_key_id, aws_secret_access_key, os):
 
 
 @app.cell
-def _(BaseTimeBucket, credentials):
+def _(BasetimeBucket, credentials):
     # create bucket manager
-    manage_project = BaseTimeBucket(credentials)
+    manage_project = BasetimeBucket(credentials)
 
     # get all the rod_id available to the user
     projects_ids = manage_project.get_users_projects_ids()

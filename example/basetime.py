@@ -6,7 +6,8 @@ import numpy as np
 from nuclei.client import NucleiClient
 from tqdm import tqdm
 
-from baec.measurements.io.basetime import BaseTimeBucket, Credentials
+from baec.measurements.io.basetime.bucket import BasetimeBucket
+from baec.measurements.io.basetime.credentials import BasetimeCredentials
 from baec.measurements.measured_settlement_series import MeasuredSettlementSeries
 from baec.model.fitcore import FitCoreModelGenerator
 
@@ -18,10 +19,10 @@ workdir = "./example/"
 client = NucleiClient()
 
 # get AWS credentials
-credentials = Credentials()
+credentials = BasetimeCredentials()
 
 # create bucket manager
-manage_project = BaseTimeBucket(credentials)
+manage_project = BasetimeBucket(credentials)
 
 # get all the rod_id available to the user
 projects_ids = manage_project.get_users_projects_ids()

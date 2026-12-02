@@ -3,7 +3,7 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from baec.measurements.io.basetime.bucket import BaseTimeBucket
+from baec.measurements.io.basetime.bucket import BasetimeBucket
 from baec.measurements.io.basetime.credentials import BasetimeCredentials
 
 
@@ -21,7 +21,7 @@ def test_io_basetime() -> None:
     # get AWS credentials
     credentials = BasetimeCredentials()
 
-    manage_project = BaseTimeBucket(credentials)
+    manage_project = BasetimeBucket(credentials)
 
     print(manage_project.get_users_projects_ids())
     series = manage_project.make_settlement_rod_measurement_series(
@@ -53,7 +53,7 @@ def test_basetime_connection():
     # get AWS credentials
     credentials = BasetimeCredentials()
 
-    manage_project = BaseTimeBucket(credentials)
+    manage_project = BasetimeBucket(credentials)
 
     print(datetime.now() - time_start)
     time_start = datetime.now()

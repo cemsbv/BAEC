@@ -35,7 +35,7 @@ except ImportError as e:
     )
 
 
-class BaseTimeBucket:
+class BasetimeBucket:
     """
     Class object to get a list of projects and Point IDs or to import measurements as a SettlementRodMeasurementSeries.
     """
@@ -45,7 +45,7 @@ class BaseTimeBucket:
         credentials: BasetimeCredentials,
     ):
         """
-        Initializes a BaseTimeBucket object.
+        Initializes a BasetimeBucket object.
 
         Parameters
         ----------
@@ -54,7 +54,7 @@ class BaseTimeBucket:
 
         Returns
         -------
-        BaseTimeBucket
+        BasetimeBucket
 
         Raises
         ------
