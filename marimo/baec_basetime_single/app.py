@@ -37,7 +37,8 @@ async def _(micropip, sys):
 
     from nuclei.client import NucleiClient
 
-    from baec.measurements.io.basetime import BaseTimeBucket, Credentials
+    from baec.measurements.io.basetime.bucket import BaseTimeBucket
+    from baec.measurements.io.basetime.credentials import BasetimeCredentials
     from baec.measurements.measured_settlement_series import (
         MeasuredSettlementSeries,
     )
@@ -50,7 +51,7 @@ async def _(micropip, sys):
 
     return (
         BaseTimeBucket,
-        Credentials,
+        BasetimeCredentials,
         FitCoreModel,
         FitCoreModelGenerator,
         FitCoreParameters,
@@ -96,7 +97,7 @@ def _(mo):
 
 
 @app.cell
-def _(Credentials, aws_access_key_id, aws_secret_access_key, os):
+def _(BasetimeCredentials, aws_access_key_id, aws_secret_access_key, os):
     if aws_access_key_id.value != "":
         os.environ["BASETIME_KEY_ID"] = aws_access_key_id.value
 
@@ -104,10 +105,10 @@ def _(Credentials, aws_access_key_id, aws_secret_access_key, os):
         os.environ["BASETIME_ACCESS_KEY"] = aws_secret_access_key.value
 
     if "BASETIME_KEY_ID" in os.environ and "BASETIME_ACCESS_KEY" in os.environ:
-        credentials = Credentials()
+        credentials = BasetimeCredentials()
 
     else:
-        raise ValueError("BaseTime AWS credentials provided")
+        raise ValueError("BaseTime AWS credentials not provided")
     return (credentials,)
 
 
