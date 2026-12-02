@@ -13,22 +13,22 @@ class BasetimeCredentials:
 
     def __init__(
         self,
-        aws_access_key_id: str | None = None,
-        aws_secret_access_key: str | None = None,
+        access_key_id: str | None = None,
+        secret_access_key: str | None = None,
     ) -> None:
         """
         Credentials needs to refer to the AWS credential file given by Basetime.
 
         Parameters
         ----------
-        aws_access_key_id: str, optional
-            The access key to use when creating the client.This is entirely optional, and if not provided,
+        access_key_id: str, optional
+            The Basetime access key ID to use when creating the client.This is entirely optional, and if not provided,
             the credentials configured for the session will automatically be used. You only need to provide
             this argument if you want to override the credentials used for this specific client.
-        aws_secret_access_key: : str, optional
-            The secret key to use when creating the client.  Same semantics as aws_access_key_id above.
+        secret_access_key: str, optional
+            The Basetime secret key to use when creating the client.  Same semantics as the access_key_id above.
         """
-        if aws_access_key_id is None:
+        if access_key_id is None:
             if "BASETIME_KEY_ID" not in os.environ:
                 self.aws_access_key_id = input(
                     "Authentication is needed. What is your BaseTime key ID?"
@@ -36,15 +36,17 @@ class BasetimeCredentials:
             else:
                 self.aws_access_key_id = os.environ["BASETIME_KEY_ID"]
         else:
-            self.aws_access_key_id = aws_access_key_id
+            self.aws_access_key_id = access_key_id
 
-        if aws_secret_access_key is None:
+        if secret_access_key is None:
             if "BASETIME_ACCESS_KEY" not in os.environ:
-                self.aws_secret_access_key = getpass.getpass("What is your access key?")
+                self.aws_secret_access_key = getpass.getpass(
+                    "What is your Basetime secret access key?"
+                )
             else:
                 self.aws_secret_access_key = os.environ["BASETIME_ACCESS_KEY"]
         else:
-            self.aws_secret_access_key = aws_secret_access_key
+            self.aws_secret_access_key = secret_access_key
 
     @classmethod
     def from_csv(

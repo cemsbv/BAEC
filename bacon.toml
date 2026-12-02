@@ -10,7 +10,7 @@ watch = ["src", "tests", "*.py"]
 [jobs.lint]
 command = ["bash", "run_super_linter.sh"]
 need_stdout = true
-watch = ["src", "tests", "example", "*.py"]
+watch = ["src", "tests", "example", "*.py", "run_super_linter.sh"]
 
 [jobs.format]
 command = ["black", "--config", "pyproject.toml", "src/baec", "tests", "example"]
@@ -22,8 +22,18 @@ on_success = "job:format2"
 command = ["isort", "--settings-path", "pyproject.toml", "src/baec", "tests", "example"]
 need_stdout = true
 
+[jobs.marimo_multi]
+command = ["marimo", "edit", "marimo/baec_basetime_multi/app.py"]
+need_stdout = true
+
+[jobs.marimo_single]
+command = ["marimo", "edit", "marimo/baec_basetime_single/app.py"]
+need_stdout = true
+
 
 [keybindings]
 t = "job:test"
 l = "job:lint"
 f = "job:format"
+m = "job:marimo_multi"
+n = "job:marimo_single"

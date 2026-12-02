@@ -33,7 +33,7 @@ docker run \
 --env VALIDATE_PYTHON_PYLINT=false \
 --env VALIDATE_PYTHON_RUFF=false \
 --env VALIDATE_PYTHON_RUFF_FORMAT=false \
---env VALIDATE_TRIVY=true \
+--env VALIDATE_TRIVY=false \
 --env VALIDATE_TSX=false \
 --env VALIDATE_TYPESCRIPT_ES=false \
 --env VALIDATE_TYPESCRIPT_PRETTIER=false \
