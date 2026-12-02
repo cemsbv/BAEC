@@ -140,7 +140,6 @@ class FitCoreParameters:
 
 
 class FitCoreModelGenerator:
-
     def __init__(
         self,
         series: MeasuredSettlementSeries,

@@ -3,13 +3,14 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from baec.measurements.io.basetime import BaseTimeBucket, Credentials
+from baec.measurements.io.basetime.bucket import BaseTimeBucket
+from baec.measurements.io.basetime.credentials import BasetimeCredentials
 
 
 def test_io_basetime() -> None:
     """
     Test script for the Basetime connection.
-    Credentials file is not loaded in env, but stored locally
+    BasetimeCredentials file is not loaded in env, but stored locally
 
     testing:
         -Output when calling company, projects, object IDs
@@ -18,7 +19,7 @@ def test_io_basetime() -> None:
     show = False
 
     # get AWS credentials
-    credentials = Credentials()
+    credentials = BasetimeCredentials()
 
     manage_project = BaseTimeBucket(credentials)
 
@@ -40,7 +41,7 @@ def test_io_basetime() -> None:
 def test_basetime_connection():
     """
     Test script for the Basetime connection.
-    Credentials file is not loaded in env, but stored locally
+    BasetimeCredentials file is not loaded in env, but stored locally
 
     testing:
         -Output when calling company, projects, object IDs
@@ -50,7 +51,7 @@ def test_basetime_connection():
     time_start = datetime.now()
 
     # get AWS credentials
-    credentials = Credentials()
+    credentials = BasetimeCredentials()
 
     manage_project = BaseTimeBucket(credentials)
 
