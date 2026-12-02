@@ -13,13 +13,7 @@ need_stdout = true
 watch = ["src", "tests", "example", "*.py", "run_super_linter.sh"]
 
 [jobs.format]
-command = ["black", "--config", "pyproject.toml", "src/baec", "tests", "example"]
-need_stdout = true
-watch = ["src/baec", "tests", "example", "*.py"]
-on_success = "job:format2"
-
-[jobs.format2]
-command = ["isort", "--settings-path", "pyproject.toml", "src/baec", "tests", "example"]
+command = ["bash", "format.sh"]
 need_stdout = true
 
 [jobs.marimo_multi]
