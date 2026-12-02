@@ -1,0 +1,29 @@
+default_job = "lint"
+env.FORCE_COLOR = "1"
+env.PY_COLORS = "1"
+
+[jobs.test]
+command = ["coverage","run", "-m", "pytest"]
+need_stdout = true
+watch = ["src", "tests", "*.py"]
+
+[jobs.lint]
+command = ["bash", "run_super_linter.sh"]
+need_stdout = true
+watch = ["src", "tests", "example", "*.py"]
+
+[jobs.format]
+command = ["black", "--config", "pyproject.toml", "src/baec", "tests", "example"]
+need_stdout = true
+watch = ["src/baec", "tests", "example", "*.py"]
+on_success = "job:format2"
+
+[jobs.format2]
+command = ["isort", "--settings-path", "pyproject.toml", "src/baec", "tests", "example"]
+need_stdout = true
+
+
+[keybindings]
+t = "job:test"
+l = "job:lint"
+f = "job:format"
