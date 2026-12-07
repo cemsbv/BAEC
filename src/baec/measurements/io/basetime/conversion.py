@@ -1,21 +1,12 @@
 """Conversion from Basetime API response data to Settlement Rod Series measurements."""
 from __future__ import annotations
 
-import getpass
-import json
-import os
 import re
 from datetime import datetime
-from os import PathLike
-from typing import Dict, Tuple
 
-import pandas as pd
 import pyproj
-import requests
-from pandas._typing import ReadCsvBuffer
 
 from baec.coordinates import CoordinateReferenceSystems
-from baec.measurements.io.basetime.credentials import BasetimeCredentials
 from baec.measurements.measurement_device import MeasurementDevice
 from baec.measurements.settlement_rod_measurement import (
     SettlementRodMeasurement,
@@ -55,35 +46,23 @@ def _convert_epsg_string_to_list_int(epsg_string: str) -> list:
 
 
 def measurements_from_basetime_response(
-    response: requests.Response,
+    response_data: dict,
 ) -> SettlementRodMeasurementSeries:
     """Convert Basetime API response data to Settlement Rod Series measurements.
-    
+
     Parameters
     ----------
-    response : requests.Response
-        The response object from the Basetime API.
-        
-    
+    response_data : dict
+        The JSON response data from the Basetime API.
+
     Returns
     -------
     SettlementRodMeasurementSeries
         The converted settlement rod measurement series.
-        
-    Raises
-    ------
-    RuntimeError
-        If the response status code is not 200.
     """
-    # Check that response is 200, raise an error otherwise
-    if response.status_code != 200:
-        raise RuntimeError(
-            f"Basetime API request failed with status code: {response.status_code} and response text: {response.text}"
-        )
-
-    data = response.json()
-
-    list_epsg_codes = _convert_epsg_string_to_list_int(data["Coordinate projection"])
+    list_epsg_codes = _convert_epsg_string_to_list_int(
+        response_data["Coordinate projection"]
+    )
 
     coordinate_reference_systems = (
         CoordinateReferenceSystems(
@@ -103,16 +82,16 @@ def measurements_from_basetime_response(
     )
 
     baec_project = Project(
-        id_=data["Project uuid"],
-        name=data["Project name"],
+        id_=response_data["Project uuid"],
+        name=response_data["Project name"],
     )
-    object_id = data["Object ID"]
+    object_id = response_data["Object ID"]
 
     list_of_measurements = []
-    for date_measurement in data["Measurements"]:
-        measurement = data["Measurements"][date_measurement]
+    for date_measurement in response_data["Measurements"]:
+        measurement = response_data["Measurements"][date_measurement]
 
-        if measurement["Error Codes"] in [" ", "[]"]:
+        if measurement["Error Codes"] in [None, " ", "[]"]:
             status_messages = [
                 StatusMessage(
                     code=7000,
@@ -137,7 +116,7 @@ def measurements_from_basetime_response(
                     )
                 )
 
-        if data["Project type"] == "SettlementRods":
+        if response_data["Project type"] == "SettlementRods":
             rod_bottom_z = measurement["Coordinates Soil"]["Height groundplate"]
             ground_surface_z = measurement["Coordinates Soil"]["Height Soil"]
         else:
