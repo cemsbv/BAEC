@@ -66,16 +66,6 @@ class SettlementRodMeasurementSeries:
                 + f"The following projects are found: {projects}"
             )
 
-        # Check that the measurements are for the same device.
-        measurement_devices = []
-        for measurement in value:
-            if measurement.device not in measurement_devices:
-                measurement_devices.append(measurement.device)
-        if len(measurement_devices) > 1:
-            raise ValueError(
-                "All measurements must be for the same device. "
-                + f"The following devices are found: {measurement_devices}"
-            )
 
         # Check that the measurements are for the same object.
         object_ids = []

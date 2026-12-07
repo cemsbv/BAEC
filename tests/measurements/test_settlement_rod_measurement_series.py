@@ -62,13 +62,6 @@ def test_settlement_rod_measurement_series_init_with_invalid_measurements(
     with pytest.raises(ValueError, match="project"):
         SettlementRodMeasurementSeries(measurements=measurements)
 
-    # Different devices
-    measurements = deepcopy(example_settlement_rod_measurements)
-    measurements[0]._device = MeasurementDevice(id_="BR_004", qr_code="QR-004")
-
-    with pytest.raises(ValueError, match="device"):
-        SettlementRodMeasurementSeries(measurements=measurements)
-
     # Different measured objects
     measurements = deepcopy(example_settlement_rod_measurements)
     measurements[0]._object_id = "ZB-20"
