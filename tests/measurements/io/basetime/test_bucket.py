@@ -7,7 +7,7 @@ from baec.measurements.io.basetime.bucket import BasetimeBucket
 from baec.measurements.io.basetime.credentials import BasetimeCredentials
 
 
-def test_io_basetime() -> None:
+def test_basetime_bucket() -> None:
     """
     Test script for the Basetime connection.
     BasetimeCredentials file is not loaded in env, but stored locally
