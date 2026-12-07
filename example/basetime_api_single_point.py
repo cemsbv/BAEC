@@ -1,6 +1,4 @@
-import json
-import os
-from datetime import datetime
+"""Example usage to get measurements for a single point from the Basetime API and convert it to measured settlement series."""
 
 import matplotlib.pyplot as plt
 
