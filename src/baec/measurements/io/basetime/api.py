@@ -17,53 +17,6 @@ BASETIME_API_REGION = "eu-west-1"
 """Default API region for Basetime Restful API."""
 
 
-@dataclass
-class BasetimeApiGetDataRequest:
-    """Class to hold request data for Basetime API get-data endpoint."""
-
-    project_name: str
-    """The name of the project."""
-    point_name: str
-    """The name of the measurement point."""
-    api_url: str = BASETIME_API_GET_DATA_URL
-    """The URL for the Basetime API. Defaults to BASETIME_API_GET_DATA_URL."""
-    api_region: str = BASETIME_API_REGION
-    """The API region for the Basetime API. Defaults to BASETIME_API_REGION."""
-    start_date: datetime | None = None
-    """The start date for the data request."""
-    end_date: datetime | None = None
-    """The end date for the data request."""
-
-    def __post_init__(self):
-        """Post-initialization processing for BasetimeApiRequest."""
-        if self.start_date and self.end_date and self.start_date > self.end_date:
-            raise ValueError("start_date cannot be after end_date.")
-
-        # Add local time zone to dates (if not already set)
-        if self.start_date and self.start_date.tzinfo is None:
-            self.start_date = self.start_date.replace(
-                tzinfo=datetime.now().astimezone().tzinfo
-            )
-        if self.end_date and self.end_date.tzinfo is None:
-            self.end_date = self.end_date.replace(
-                tzinfo=datetime.now().astimezone().tzinfo
-            )
-
-    @property
-    def start_date_utc(self) -> datetime | None:
-        """Return the start date in UTC."""
-        if self.start_date:
-            return self.start_date.astimezone(timezone.utc)
-        return None
-
-    @property
-    def end_date_utc(self) -> datetime | None:
-        """Return the end date in UTC."""
-        if self.end_date:
-            return self.end_date.astimezone(timezone.utc)
-        return None
-
-
 def get_data_from_basetime_api(
     project_name: str,
     point_name: str,
@@ -84,7 +37,7 @@ def get_data_from_basetime_api(
     project_name : str
         The name of the project.
     point_name : str
-        The name of the point.
+        The name of the measuring point.
     api_region : str, optional
         The API region to use. Defaults to BASETIME_API_REGION.
     api_url : str, optional
