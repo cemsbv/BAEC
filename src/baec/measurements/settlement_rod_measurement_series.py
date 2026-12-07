@@ -66,7 +66,6 @@ class SettlementRodMeasurementSeries:
                 + f"The following projects are found: {projects}"
             )
 
-
         # Check that the measurements are for the same object.
         object_ids = []
         for measurement in value:
