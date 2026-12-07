@@ -1,0 +1,96 @@
+{
+    "Company uuid": "a0566ef6-9e3c-4dfe-afe4-151be17f8ef7",
+    "Company name": "Bouwrisk BV",
+    "Project uuid": "2b9a308c-7b38-40a7-a711-8c4be215c9c4",
+    "Project name": "8446 Eli Lilly",
+    "Project type": "SettlementRods",
+    "Number of measurements a day": 1,
+    "Project start date": "2026-10-15T01:00:00",
+    "Object ID": "ZB01",
+    "Object ID uuid": "e175a740-784a-4303-bf97-198b447ca77f",
+    "Mounting direction": "STANDARD",
+    "Coordinate projection": "RDNAPTRANS2018 (28992,5709)",
+    "Measurements": {
+        "2026-10-15T01:00:00": {
+            "QR-code": "AD-C0-10-04-3C",
+            "Device name": "BR_001",
+            "Device type": "Locator One",
+            "Device firmware version": "v2.2.1",
+            "Temperature (Celsius)": 12,
+            "Voltage Locator One (mV)": 4200,
+            "Air Pressure (hPa)": "n/a",
+            "Comments": null,
+            "Error Codes": null,
+            "Mounting method": "STANDARD",
+            "Vertical offset (meters)": 2.0,
+            "Object angle linear": 0.0,
+            "Coordinates Local": {
+                "Easting": 89953.101,
+                "Northing": 464831.254,
+                "Height": -0.41
+            },
+            "Coordinates WGS84": {
+                "Latitude": 52.16780227637695,
+                "Longitude": 4.436412165447131,
+                "Height": 45.004
+            },
+            "Coordinates Soil": {
+                "Type of soil": "Default",
+                "Radar distance": 1.343,
+                "Height Soil": 0.247,
+                "Height Water level": null,
+                "Height groundplate": -0.41,
+                "Height groundplate corrected": -0.41
+            },
+            "Quality indicators": {
+                "Number of satellites": 28,
+                "Q1": null,
+                "Q2": null,
+                "Q3": null,
+                "Q4": null,
+                "Q5": null
+            }
+        },
+        "2026-10-16T01:00:00": {
+            "QR-code": "AD-C0-10-04-3C",
+            "Device name": "BR_001",
+            "Device type": "Locator One",
+            "Device firmware version": "v2.2.1",
+            "Temperature (Celsius)": 17,
+            "Voltage Locator One (mV)": 4200,
+            "Air Pressure (hPa)": "n/a",
+            "Comments": null,
+            "Error Codes": null,
+            "Mounting method": "STANDARD",
+            "Vertical offset (meters)": 2.0,
+            "Object angle linear": 0.0,
+            "Coordinates Local": {
+                "Easting": 89953.102,
+                "Northing": 464831.256,
+                "Height": -0.415
+            },
+            "Coordinates WGS84": {
+                "Latitude": 52.16780228784343,
+                "Longitude": 4.43641217616947,
+                "Height": 44.999
+            },
+            "Coordinates Soil": {
+                "Type of soil": "Default",
+                "Radar distance": 1.325,
+                "Height Soil": 0.26,
+                "Height Water level": null,
+                "Height groundplate": -0.415,
+                "Height groundplate corrected": -0.415
+            },
+            "Quality indicators": {
+                "Number of satellites": 24,
+                "Q1": null,
+                "Q2": null,
+                "Q3": null,
+                "Q4": null,
+                "Q5": null
+            }
+        }
+    },
+    "Number of measurements": 2
+}
