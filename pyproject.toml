@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "baec"
 version = "0.2.2"
 description = "Python SDK to create Model Generators and add them into the BAEC platform."
-requires-python = ">=3.10"
+requires-python = ">=3.13,<3.15"
 dependencies = [
     'pandas>2,<3',
     'cems-nuclei[client]>=0.5,<4',
