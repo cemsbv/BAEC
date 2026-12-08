@@ -82,10 +82,10 @@ ax.set_title("Ground Plate Heights for project: " + project_name)
 for i, (point_name, rod_measurements) in enumerate(rod_measurements_per_point.items()):
     datetime_values = []
     rod_bottom_z_values = []
-    for m in rod_measurements.measurements:
-        if not np.isnan(m.rod_bottom_z) and m.rod_bottom_z is not None:
-            datetime_values.append(m.date_time)
-            rod_bottom_z_values.append(m.rod_bottom_z)
+    for rm in rod_measurements.measurements:
+        if not np.isnan(rm.rod_bottom_z) and rm.rod_bottom_z is not None:
+            datetime_values.append(rm.date_time)
+            rod_bottom_z_values.append(rm.rod_bottom_z)
 
     ax.plot(
         datetime_values,
@@ -119,10 +119,10 @@ for i, (point_name, measured_settlements) in enumerate(
 ):
     datetime_values = []
     settlement_values = []
-    for m in measured_settlements.items:
-        if not np.isnan(m.settlement) and m.settlement is not None:
-            datetime_values.append(m.date_time)
-            settlement_values.append(m.settlement)
+    for ms in measured_settlements.items:
+        if not np.isnan(ms.settlement) and ms.settlement is not None:
+            datetime_values.append(ms.date_time)
+            settlement_values.append(ms.settlement)
     ax.plot(
         datetime_values,
         settlement_values,

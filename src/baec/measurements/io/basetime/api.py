@@ -1,7 +1,6 @@
 """Module for getting data from Basetime Restful API."""
 
 import os
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from urllib.parse import urlparse
 

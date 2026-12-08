@@ -124,7 +124,8 @@ def measurements_from_basetime_response(
             rod_bottom_z = float("nan")
             ground_surface_z = float("nan")
 
-        # TODO: This code might need correction, since in the past rod_top_z = measurement["Coordinates Local"]["Height"]. A question was made to Basetime to confirm the correct value.
+        # TODO: This code might need correction, since in the past rod_top_z = measurement["Coordinates Local"]["Height"].
+        # TODO: A question was made to Basetime to confirm the correct value.
         vertical_offset = measurement["Vertical offset (meters)"]
         if vertical_offset is not None and rod_bottom_z is not None:
             rod_top_z = rod_bottom_z + vertical_offset

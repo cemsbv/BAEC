@@ -1,16 +1,11 @@
 from __future__ import annotations
 
-import getpass
 import json
-import os
 import re
 from datetime import datetime
-from os import PathLike
 from typing import Dict, Tuple
 
-import pandas as pd
 import pyproj
-from pandas._typing import ReadCsvBuffer
 
 from baec.coordinates import CoordinateReferenceSystems
 from baec.measurements.io.basetime.credentials import BasetimeCredentials

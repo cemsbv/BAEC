@@ -9,9 +9,14 @@ docker run --rm \
   -e LINTER_RULES_PATH=. \
   -e PYTHON_BLACK_CONFIG_FILE=pyproject.toml \
   -e PYTHON_ISORT_CONFIG_FILE=pyproject.toml \
+  -e PYTHON_MYPY_CONFIG_FILE=pyproject.toml \
+  -e PYTHON_FLAKE8_CONFIG_FILE=.flake8 \
   -e TRIVY_SKIP_DIRS=.cemsbox,.venv \
+  -e TRIVY_SKIP_FILES=.env \
   -e VALIDATE_PYTHON_BLACK=true \
   -e VALIDATE_PYTHON_ISORT=true \
+  -e VALIDATE_PYTHON_MYPY=true \
+  -e VALIDATE_PYTHON_FLAKE8=true \
   -e VALIDATE_TRIVY=true \
   -e VALIDATE_CHECKOV=true \
   -e VALIDATE_GIT_COMMITLINT=true \
