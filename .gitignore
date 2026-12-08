@@ -174,4 +174,5 @@ tmp.*
 __marimo__
 
 # Super linter logs
-lint.log
+super-linter.log
+super-linter-summary.md
