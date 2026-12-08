@@ -37,7 +37,7 @@ jobs:
 
       - name: 📄 Export notebook
         run: |
-          marimo export html-wasm marimo/${{ matrix.folder }}/app.py -o public --mode run
+          uv run marimo export html-wasm marimo/${{ matrix.folder }}/app.py -o public --mode run
 
       - name: Publish app
         uses: peaceiris/actions-gh-pages@v4
