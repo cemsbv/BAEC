@@ -82,53 +82,25 @@ jobs:
       - name: Lint
         uses: super-linter/super-linter@v9
         env:
-          VALIDATE_ALL_CODEBASE: false
           DEFAULT_BRANCH: main
-          FILTER_REGEX_EXCLUDE: ".*[tests|marimo]/.*"
+          VALIDATE_ALL_CODEBASE: false
           IGNORE_GITIGNORED_FILES: true
-          TRIVY_SKIP_DIRS: .cemsbox,.venv
-
-          VALIDATE_BASH: false
-          VALIDATE_BIOME_FIX: false
-          VALIDATE_BIOME_FORMAT: false
-          VALIDATE_BIOME_LINT: false
-          VALIDATE_CSS: false
-          VALIDATE_CSS_PRETTIER: false
-          VALIDATE_GITHUB_ACTIONS_ZIZMOR: false
-          VALIDATE_GRAPHQL: false
-          VALIDATE_GRAPHQL_PRETTIER: false
-          VALIDATE_HTML: false
-          VALIDATE_HTML_PRETTIER: false
-          VALIDATE_JAVASCRIPT_ES: false
-          VALIDATE_JAVASCRIPT_PRETTIER: false
-          VALIDATE_JSCPD: false
-          VALIDATE_JSONC: false
-          VALIDATE_JSONC_PRETTIER: false
-          VALIDATE_JSON_ES: false
-          VALIDATE_JSON_PRETTIER: false
-          VALIDATE_JSX: false
-          VALIDATE_JSX_PRETTIER: false
-          VALIDATE_MARKDOWN: false
-          VALIDATE_MARKDOWN_PRETTIER: false
-          VALIDATE_NATURAL_LANGUAGE: false
-          VALIDATE_PYTHON_PYLINT: false
-          VALIDATE_PYTHON_RUFF: false
-          VALIDATE_PYTHON_RUFF_FORMAT: false
-          VALIDATE_SPELL_CODESPELL: false
-          VALIDATE_TSX: false
-          VALIDATE_TYPESCRIPT_ES: false
-          VALIDATE_TYPESCRIPT_PRETTIER: false
-          VALIDATE_VUE: false
-          VALIDATE_VUE_PRETTIER: false
-          VALIDATE_YAML: false
-
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FILTER_REGEX_EXCLUDE: ".*[tests|marimo]/.*"
 
           LINTER_RULES_PATH: /
           PYTHON_BLACK_CONFIG_FILE: pyproject.toml
           PYTHON_ISORT_CONFIG_FILE: pyproject.toml
-          PYTHON_MYPY_CONFIG_FILE: pyproject.toml
-          PYTHON_FLAKE8_CONFIG_FILE: .flake8
+
+          TRIVY_SKIP_DIRS: .cemsbox,.venv
+
+          VALIDATE_PYTHON_BLACK: true
+          VALIDATE_PYTHON_ISORT: true
+          VALIDATE_TRIVY: true
+          VALIDATE_CHECKOV: true
+          VALIDATE_GIT_COMMITLINT: true
+          VALIDATE_PRE_COMMIT: true
+
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   test_docs:
     name: Test docs
