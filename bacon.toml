@@ -1,16 +1,16 @@
-default_job = "lint"
+default_job = "test"
 env.FORCE_COLOR = "1"
 env.PY_COLORS = "1"
 
 [jobs.test]
-command = ["coverage","run", "-m", "pytest"]
+command = ["uv", "run", "coverage", "run", "-m", "pytest"]
 need_stdout = true
 watch = ["src", "tests", "*.py"]
 
-[jobs.lint]
-command = ["bash", "run_super_linter.sh"]
+[jobs.format_lint]
+command = ["bash", "lint.sh"]
 need_stdout = true
-watch = ["src", "tests", "example", "*.py", "run_super_linter.sh"]
+watch = ["src", "tests", "example", "*.py", "lint.sh"]
 
 [jobs.format]
 command = ["bash", "format.sh"]
@@ -27,7 +27,7 @@ need_stdout = true
 
 [keybindings]
 t = "job:test"
-l = "job:lint"
+l = "job:format_lint"
 f = "job:format"
 m = "job:marimo_multi"
 n = "job:marimo_single"
