@@ -111,19 +111,19 @@
 This class holds the information of a selection of <cite>Measurements</cite>.</p>
 <p>For more information on the <code class="xref py py-func docutils literal notranslate"><span class="pre">baec.measurements.settlement_rod_measurement_series</span>
 <span class="pre">.SettlementRodMeasurementSeries()</span></code> class go the the reference.</p>
-<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;DOC_PATH&quot;</span><span class="p">]</span>
+<div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [5]: </span><span class="n">root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"DOC_PATH"</span><span class="p">]</span>
 
-<span class="gp">In [6]: </span><span class="n">filepath</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">&quot;_static/data/E790M.csv&quot;</span><span class="p">)</span>
+<span class="gp">In [6]: </span><span class="n">filepath</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"_static/data/E790M.csv"</span><span class="p">)</span>
 
 <span class="go"># Create series from zbase csv file</span>
 <span class="gp">In [7]: </span><span class="n">measurements</span> <span class="o">=</span> <span class="n">measurements_from_zbase</span><span class="p">(</span>
-<span class="gp">   ...: </span>    <span class="n">filepath_or_buffer</span><span class="o">=</span><span class="n">filepath</span><span class="p">,</span> <span class="n">project_name</span><span class="o">=</span><span class="s2">&quot;Docs&quot;</span>
+<span class="gp">   ...: </span>    <span class="n">filepath_or_buffer</span><span class="o">=</span><span class="n">filepath</span><span class="p">,</span> <span class="n">project_name</span><span class="o">=</span><span class="s2">"Docs"</span>
 <span class="gp">   ...: </span><span class="p">)</span>
 <span class="gp">   ...: </span>
 
 <span class="go"># plot measurements</span>
 <span class="gp">In [8]: </span><span class="n">measurements</span><span class="o">.</span><span class="n">plot_z_time</span><span class="p">()</span>
-<span class="gh">Out[8]: </span><span class="go">&lt;Axes: title={&#39;center&#39;: &#39;Vertical Z measurements for object: E790M&#39;}, xlabel=&#39;Date and Time&#39;, ylabel=&#39;NAP height [metre]&#39;&gt;</span>
+<span class="gh">Out[8]: </span><span class="go">&lt;Axes: title={'center': 'Vertical Z measurements for object: E790M'}, xlabel='Date and Time', ylabel='NAP height [metre]'&gt;</span>
 </pre></div>
 </div>
 <img alt="../_images/measurements.png" src="../_images/measurements.png" />
@@ -148,7 +148,7 @@ class go the the reference.</p>
 
 <span class="go"># plot displacements</span>
 <span class="gp">In [12]: </span><span class="n">series</span><span class="o">.</span><span class="n">plot_xy_displacements_plan_view</span><span class="p">()</span>
-<span class="gh">Out[12]: </span><span class="go">&lt;Axes: title={&#39;center&#39;: &#39;Plan view of horizonal measurements at rod top for object: E790M&#39;}, xlabel=&#39;X [metre]&#39;, ylabel=&#39;Y [metre]&#39;&gt;</span>
+<span class="gh">Out[12]: </span><span class="go">&lt;Axes: title={'center': 'Plan view of horizonal measurements at rod top for object: E790M'}, xlabel='X [metre]', ylabel='Y [metre]'&gt;</span>
 </pre></div>
 </div>
 <img alt="../_images/displacements.png" src="../_images/displacements.png" />

@@ -127,14 +127,14 @@ ZBASE
 BaseTime
 .........
 
-.. autoclass:: baec.measurements.io.basetime.Credentials
+.. autoclass:: baec.measurements.io.basetime.credentials.BasetimeCredentials
     :members:
     :inherited-members:
     :member-order: bysource
 
     .. automethod:: __init__
 
-.. autoclass:: baec.measurements.io.basetime.BaseTimeBucket
+.. autoclass:: baec.measurements.io.basetime.bucket.BasetimeBucket
     :members:
     :inherited-members:
     :member-order: bysource
