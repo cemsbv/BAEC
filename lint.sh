@@ -21,4 +21,4 @@ docker run --rm \
   -e VALIDATE_CHECKOV=true \
   -e VALIDATE_GIT_COMMITLINT=true \
   -e VALIDATE_PRE_COMMIT=true \
--v "$(pwd)":/tmp/lint ghcr.io/super-linter/super-linter:v9 2>&1 | tee lint.log
+-v "$(pwd)":/tmp/lint ghcr.io/super-linter/super-linter:v9 2>&1 | tee super-linter.log
