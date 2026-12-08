@@ -43,6 +43,7 @@ htmlcov/
 .nox/
 .coverage
 .coverage.*
+coverage.xml
 .cache
 nosetests.xml
 coverage.xml
@@ -171,3 +172,6 @@ cython_debug/
 # Other
 tmp.*
 __marimo__
+
+# Super linter logs
+lint.log

@@ -11,7 +11,7 @@ env:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     environment:
       name: release
@@ -26,17 +26,17 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v6
 
-      - name: Set up Python
+      - name: Install python 3.14
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Install dependencies
         run: |
-          uv pip install setuptools build
+          python -m pip install --upgrade pip uv
 
       - name: Build a binary wheel and a source tarball
-        run: python3 -m build
+        run: uv build --python "3.14"
 
       - name: Store the distribution packages
         uses: actions/upload-artifact@v4
