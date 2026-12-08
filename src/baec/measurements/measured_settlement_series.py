@@ -221,20 +221,18 @@ class MeasuredSettlementSeries:
                 + f"{self.series.measurements[-1].date_time}."
             )
 
-        # Get start index from the start_date_time.
+        # Set start index from the start_date_time.
         if start_index is None:
-            if start_date_time is not None:
-                for start_index, measurement in enumerate(self.series.measurements):
+            if start_date_time is None:
+                self._start_index = 0
+            else:
+                for i, measurement in enumerate(self.series.measurements):
                     if measurement.date_time >= start_date_time:
                         break
-            # Else, both the start_index and start_date_time are None and thus
-            # the start index is set to 0.
-            else:
-                start_index = 0
-
-        # set start data info
-        self._start_index = start_index
-        self._start_date_time = self.series.measurements[start_index].date_time
+                self._start_index = i
+        else:
+            self._start_index = start_index
+        self._start_date_time = self.series.measurements[self.start_index].date_time
 
         # Create a list of MeasuredSettlement objects from the series of measurements.
         measured_settlements = []
