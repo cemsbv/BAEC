@@ -1,10 +1,12 @@
 #!/bin/bash
 
-docker run \
+docker run --rm \
 --env VALIDATE_ALL_CODEBASE=true \
 --env DEFAULT_BRANCH=main \
 --env FILTER_REGEX_EXCLUDE='.*[tests|marimo]/.*' \
 --env RUN_LOCAL=true \
+--env IGNORE_GITIGNORED_FILES=true \
+--env TRIVY_SKIP_DIRS=.cemsbox,.venv \
 --env FIX_PYTHON_ISORT=true \
 --env FIX_PYTHON_BLACK=true \
 --env FIX_YAML_PRETTIER=true \
@@ -30,19 +32,20 @@ docker run \
 --env VALIDATE_MARKDOWN=false \
 --env VALIDATE_MARKDOWN_PRETTIER=false \
 --env VALIDATE_NATURAL_LANGUAGE=false \
+--env VALIDATE_SPELL_CODESPELL=false \
+--env VALIDATE_GITHUB_ACTIONS_ZIZMOR=false \
 --env VALIDATE_PYTHON_PYLINT=false \
 --env VALIDATE_PYTHON_RUFF=false \
 --env VALIDATE_PYTHON_RUFF_FORMAT=false \
---env VALIDATE_TRIVY=false \
 --env VALIDATE_TSX=false \
 --env VALIDATE_TYPESCRIPT_ES=false \
 --env VALIDATE_TYPESCRIPT_PRETTIER=false \
 --env VALIDATE_VUE=false \
 --env VALIDATE_VUE_PRETTIER=false \
 --env VALIDATE_YAML=false \
---env LINTER_RULES_PATH=/ \
+--env LINTER_RULES_PATH=. \
 --env PYTHON_BLACK_CONFIG_FILE=pyproject.toml \
 --env PYTHON_ISORT_CONFIG_FILE=pyproject.toml \
 --env PYTHON_MYPY_CONFIG_FILE=pyproject.toml \
 --env PYTHON_FLAKE8_CONFIG_FILE=.flake8 \
--v $(pwd):/tmp/lint ghcr.io/super-linter/super-linter:v8
+-v "$(pwd)":/tmp/lint ghcr.io/super-linter/super-linter:v9 2>&1 | tee lint.log
