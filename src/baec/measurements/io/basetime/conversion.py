@@ -1,4 +1,5 @@
 """Conversion from Basetime API response data to Settlement Rod Series measurements."""
+
 from __future__ import annotations
 
 import re
