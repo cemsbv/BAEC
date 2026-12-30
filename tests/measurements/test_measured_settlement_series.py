@@ -126,13 +126,6 @@ def test_measured_settlement_series_with_invalid_input(
             start_date_time="2024-04-11 00:00:00",
         )
 
-    # Invalid start_date_time: out of range with date before series
-    with pytest.raises(ValueError, match="start_date_time"):
-        MeasuredSettlementSeries(
-            series=measurement_series,
-            start_date_time=datetime.datetime(2024, 4, 1, 0, 0, 0),
-        )
-
     # Invalid start_date_time: out of range with date after series
     with pytest.raises(ValueError, match="start_date_time"):
         MeasuredSettlementSeries(

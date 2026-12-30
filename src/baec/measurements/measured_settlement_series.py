@@ -167,7 +167,7 @@ class MeasuredSettlementSeries:
         start_index: int | None, optional
             The index of the item of the series to consider as the start or zero measurement of the series, or None.
             Default is None.
-        start_date_time: int | None, optional
+        start_date_time: datetime.datetime | None, optional
             The date at which the start or zero measurement is taken place, or None.
             Default is None.
 
@@ -178,7 +178,7 @@ class MeasuredSettlementSeries:
             If the input types are incorrect.
         ValueError
             If both `start_index` and `start_date_time` are provided.
-            If the `start_date_time` is out of range for the series.
+            If the `start_date_time`is larger than the last measurement's date_time.
         IndexError
             If the `start_index` is out of range for the series.
         """
@@ -208,16 +208,13 @@ class MeasuredSettlementSeries:
                     + f"is {len(self.series.measurements)}."
                 )
 
-        # Check that the start_date_time is within the range of the series.
+        # Check that the start_date_time is larger than the last measurement's date_time.
         if (
             start_date_time is not None
-            and not self.series.measurements[0].date_time
-            <= start_date_time
-            <= self.series.measurements[-1].date_time
+            and not start_date_time <= self.series.measurements[-1].date_time
         ):
             raise ValueError(
-                f"start_date_time = {start_date_time} is out of range for the series. "
-                + f"Valid range is {self.series.measurements[0].date_time} to "
+                f"start_date_time = {start_date_time} is larger than the last measurement's date_time "
                 + f"{self.series.measurements[-1].date_time}."
             )
 
