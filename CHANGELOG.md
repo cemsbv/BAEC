@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.2] - 2026-12-30
+
+### Refactor
+- *Measured-settlements*: Allow start_date to be lower than measurements range
+
 ## [0.3.1] - 2026-12-30
 
 ### Bug Fixes
@@ -32,31 +37,31 @@ All notable changes to this project will be documented in this file.
 - *Dev*: Add bacon config to facilitate local development
 
 - *Lint*:
-    - Enable save super linter summary
-    - Add validate trivy option to the run_super_linter
-    - Add mypy and flake8 to lint configuration in ci
-    - Simplyfiy super linter env in ci
     - Disable save linter summaries in ci
     - Disable legacy github commit status
+    - Add validate trivy option to the run_super_linter
+    - Enable save super linter summary
+    - Add mypy and flake8 to lint configuration in ci
+    - Simplyfiy super linter env in ci
 - *Test*: Fix test dependencies in ci
 
 ### Refactor
 
 - *Basetime*:
+    - Rename BaseTimeBucket to BasetimeBucket
+    - Refactor attribute names in BasetimeCredentials
     - Refactor BaseTimeBucket and Credentials to be under a basetime module
     -  [**BREAKING**]Remove BasetimeApiGetDataRequest dataclass
     - Refactor get_data_from_basetime_api to have input parameters directly
-    - Rename BaseTimeBucket to BasetimeBucket
-    - Refactor attribute names in BasetimeCredentials
 
 ### Styling
 - *All*: Activate mypy and flake8 in linter and solve the found issues
 - *Repo*: Format code with new configuration
 
 - *Super-linter*:
+    - Simplify super linter lint file to use actually performed validations
     - Make a separate configuration for format and lint using super-linter
     - Add validate black and isort to linter
-    - Simplify super linter lint file to use actually performed validations
 
 ### Testing
 
@@ -149,8 +154,8 @@ All notable changes to this project will be documented in this file.
 - *Docs*: Update doc build job
 - Add docs deploy job and release job
 - Update README
-- Use more descriptive names; resolve comments pr #21
 - Set default values for mypy
+- Use more descriptive names; resolve comments pr #21
 - Setup of initial files for ci linting packaging docs and tests
 
 ### Refactor
@@ -158,8 +163,8 @@ All notable changes to this project will be documented in this file.
 - *Settlement_rod_measurement*:
     - Refactor names of some attributes of SettlementRodMeasurement, improving docstrings and adding sphinx docs
     - Refactor SettlementRodMeasurement according to comments from Michel (CRUX) and Daniel (BouwRisk)
-- [**BREAKING**] Rename property to attribute and spilt plot utils
 - [**BREAKING**] Measured settlement series; allow update start measurement
+- [**BREAKING**] Rename property to attribute and spilt plot utils
 
 ### Styling
 - Resolve imported but unused
