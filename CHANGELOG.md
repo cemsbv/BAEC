@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.3.0] - 2026-12-08
+## [0.3.1] - 2026-12-30
 
 ### Bug Fixes
 - *Deploy*: Fix marimo deploy
@@ -24,37 +24,39 @@ All notable changes to this project will be documented in this file.
 - *Build*: Migrate repo build and ci to use uv
 
 - *Dependencies*:
-    -  [**BREAKING**]Remove compatibility with python 3.9 since it cannot be tested in ci
+    - Update pandas to version 3
     -  [**BREAKING**]Set minimum python version to be 3.13
+    -  [**BREAKING**]Remove compatibility with python 3.9 since it cannot be tested in ci
 - *Deploy*: Lock dependencies when exporting marimo app
+- *Deps*: Bump checkout, setup-python and setup-uv to node 24 versions
 - *Dev*: Add bacon config to facilitate local development
 
 - *Lint*:
-    - Disable legacy github commit status
-    - Simplyfiy super linter env in ci
     - Enable save super linter summary
-    - Disable save linter summaries in ci
-    - Add mypy and flake8 to lint configuration in ci
     - Add validate trivy option to the run_super_linter
+    - Add mypy and flake8 to lint configuration in ci
+    - Simplyfiy super linter env in ci
+    - Disable save linter summaries in ci
+    - Disable legacy github commit status
 - *Test*: Fix test dependencies in ci
 
 ### Refactor
 
 - *Basetime*:
+    - Refactor BaseTimeBucket and Credentials to be under a basetime module
     -  [**BREAKING**]Remove BasetimeApiGetDataRequest dataclass
     - Refactor get_data_from_basetime_api to have input parameters directly
     - Rename BaseTimeBucket to BasetimeBucket
     - Refactor attribute names in BasetimeCredentials
-    - Refactor BaseTimeBucket and Credentials to be under a basetime module
 
 ### Styling
 - *All*: Activate mypy and flake8 in linter and solve the found issues
 - *Repo*: Format code with new configuration
 
 - *Super-linter*:
+    - Make a separate configuration for format and lint using super-linter
     - Add validate black and isort to linter
     - Simplify super linter lint file to use actually performed validations
-    - Make a separate configuration for format and lint using super-linter
 
 ### Testing
 
@@ -102,8 +104,8 @@ All notable changes to this project will be documented in this file.
 - *Fitcore*: Allow user input for model params
 
 - *Gui*:
-    - Add result field to gui
     - Update in improve figures and tables
+    - Add result field to gui
 - *Uv*: Migrate from pip-tools to uv
 
 ### Miscellaneous Tasks
@@ -121,8 +123,8 @@ All notable changes to this project will be documented in this file.
 - *Actions*: Allow to use uv in system environment
 
 - *Deps*:
-    - Bump actions/checkout from 4 to 5
     - Bump super-linter from 7 to 8
+    - Bump actions/checkout from 4 to 5
 - *Docs*: Update ubuntu version
 
 ## [0.1.0] - 2024-10-11
@@ -147,8 +149,8 @@ All notable changes to this project will be documented in this file.
 - *Docs*: Update doc build job
 - Add docs deploy job and release job
 - Update README
-- Set default values for mypy
 - Use more descriptive names; resolve comments pr #21
+- Set default values for mypy
 - Setup of initial files for ci linting packaging docs and tests
 
 ### Refactor
@@ -165,7 +167,7 @@ All notable changes to this project will be documented in this file.
 ### Apply
 
 - *#18*:
-    - Add note to CoordinateReferenceSystems about NL and modify figure according to PR #18 comments
     - Add plots to SettlementRodMeasurementSeries, add CoordinateReferenceSystems class and refactor attribute names in SettlementRodMeasurement as discussed in comments of PR #18
+    - Add note to CoordinateReferenceSystems about NL and modify figure according to PR #18 comments
 
 <!-- CEMS BV. -->
