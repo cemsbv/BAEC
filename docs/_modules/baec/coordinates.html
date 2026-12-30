@@ -1,22 +1,22 @@
+
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" >
+<html class="writer-html5" lang="en" data-content_root="../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>baec.coordinates &mdash; baec 0.3.0 documentation</title>
-      <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/theme.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/plot_directive.css" type="text/css" />
-      <link rel="stylesheet" href="../../_static/css/index.css" type="text/css" />
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/index.css?v=78b33b4e" />
+
   
-        <script src="../../_static/jquery.js"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js"></script>
-        <script data-url_root="../../" id="documentation_options" src="../../_static/documentation_options.js"></script>
-        <script src="../../_static/doctools.js"></script>
-        <script src="../../_static/sphinx_highlight.js"></script>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" /> 
@@ -79,12 +79,16 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyproj</span>
 
 
-<div class="viewcode-block" id="CoordinateReferenceSystems"><a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems">[docs]</a><span class="k">class</span><span class="w"> </span><span class="nc">CoordinateReferenceSystems</span><span class="p">:</span>
+<div class="viewcode-block" id="CoordinateReferenceSystems">
+<a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CoordinateReferenceSystems</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Represents the horizontal (X, Y) and vertical (Z) coordinate reference systems of a 3D point.</span>
 <span class="sd">    """</span>
 
-<div class="viewcode-block" id="CoordinateReferenceSystems.__init__"><a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems.__init__">[docs]</a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">horizontal</span><span class="p">:</span> <span class="n">pyproj</span><span class="o">.</span><span class="n">CRS</span><span class="p">,</span> <span class="n">vertical</span><span class="p">:</span> <span class="n">pyproj</span><span class="o">.</span><span class="n">CRS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="viewcode-block" id="CoordinateReferenceSystems.__init__">
+<a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems.__init__">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">horizontal</span><span class="p">:</span> <span class="n">pyproj</span><span class="o">.</span><span class="n">CRS</span><span class="p">,</span> <span class="n">vertical</span><span class="p">:</span> <span class="n">pyproj</span><span class="o">.</span><span class="n">CRS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initializes a CoordinateReferenceSystems object.</span>
 
@@ -112,7 +116,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_horizontal</span><span class="p">(</span><span class="n">horizontal</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_vertical</span><span class="p">(</span><span class="n">vertical</span><span class="p">)</span></div>
 
-<div class="viewcode-block" id="CoordinateReferenceSystems.from_epsg"><a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems.from_epsg">[docs]</a>    <span class="nd">@classmethod</span>
+
+<div class="viewcode-block" id="CoordinateReferenceSystems.from_epsg">
+<a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems.from_epsg">[docs]</a>
+    <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_epsg</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">horizontal</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">vertical</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CoordinateReferenceSystems</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Creates a CoordinateReferenceSystems object from the EPSG codes of the horizontal and vertical CRS.</span>
@@ -143,6 +150,7 @@
             <span class="n">horizontal</span><span class="o">=</span><span class="n">pyproj</span><span class="o">.</span><span class="n">CRS</span><span class="o">.</span><span class="n">from_epsg</span><span class="p">(</span><span class="n">horizontal</span><span class="p">),</span>
             <span class="n">vertical</span><span class="o">=</span><span class="n">pyproj</span><span class="o">.</span><span class="n">CRS</span><span class="o">.</span><span class="n">from_epsg</span><span class="p">(</span><span class="n">vertical</span><span class="p">),</span>
         <span class="p">)</span></div>
+
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_horizontal</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">pyproj</span><span class="o">.</span><span class="n">CRS</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -233,12 +241,15 @@
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertical</span><span class="o">.</span><span class="n">name</span>
 
-<div class="viewcode-block" id="CoordinateReferenceSystems.vertical_datum_and_units"><a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems.vertical_datum_and_units">[docs]</a>    <span class="nd">@cached_property</span>
+<div class="viewcode-block" id="CoordinateReferenceSystems.vertical_datum_and_units">
+<a class="viewcode-back" href="../../tree/reference.html#baec.coordinates.CoordinateReferenceSystems.vertical_datum_and_units">[docs]</a>
+    <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">vertical_datum_and_units</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The vertical datum and units of the vertical CRS.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">vertical_datum</span><span class="si">}</span><span class="s2"> [</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">vertical_units</span><span class="si">}</span><span class="s2">]"</span></div>
+
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Converts the object to a string."""</span>
@@ -251,6 +262,7 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">horizontal</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span><span class="n">value</span><span class="o">.</span><span class="n">horizontal</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertical</span><span class="o">.</span><span class="n">equals</span><span class="p">(</span>
             <span class="n">value</span><span class="o">.</span><span class="n">vertical</span>
         <span class="p">)</span></div>
+
 </pre></div>
 
            </div>
