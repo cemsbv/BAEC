@@ -43,7 +43,7 @@ gui = [
     "folium>=1.1.0,<2",
     "geopandas>=1.2.1,<2",
     "leafmap>=0.64.8,<1",
-    "pymdown-extensions>=11.0.2,<12",
+    "pymdown-extensions>=11.0.2,<15",
 ]
 
 [tool.isort]
