@@ -1,0 +1,10 @@
+# docutils: move to Sphinx 9.2 and drop enum-tools
+CVE-2026-144963 exp:2027-01-31
+CVE-2026-144966 exp:2027-01-31
+# orjson: no fixed release yet
+CVE-2026-120506 exp:2027-01-31
+CVE-2026-111182 exp:2027-01-31
+CVE-2026-111186 exp:2027-01-31
+CVE-2026-111189 exp:2027-01-31
+# pillow: no fixed release yet
+CVE-2026-137940 exp:2027-01-31
