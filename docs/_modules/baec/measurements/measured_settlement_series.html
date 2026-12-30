@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>baec.measurements.measured_settlement_series &mdash; baec 0.3.0 documentation</title>
+  <title>baec.measurements.measured_settlement_series &mdash; baec 0.3.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../_static/plot_directive.css" />
@@ -14,7 +14,7 @@
   
       <script src="../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../_static/documentation_options.js?v=e259d695"></script>
+      <script src="../../../_static/documentation_options.js?v=4621528c"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../_static/js/theme.js"></script>
@@ -246,7 +246,7 @@
 <span class="sd">        start_index: int | None, optional</span>
 <span class="sd">            The index of the item of the series to consider as the start or zero measurement of the series, or None.</span>
 <span class="sd">            Default is None.</span>
-<span class="sd">        start_date_time: int | None, optional</span>
+<span class="sd">        start_date_time: datetime.datetime | None, optional</span>
 <span class="sd">            The date at which the start or zero measurement is taken place, or None.</span>
 <span class="sd">            Default is None.</span>
 
@@ -257,7 +257,7 @@
 <span class="sd">            If the input types are incorrect.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If both `start_index` and `start_date_time` are provided.</span>
-<span class="sd">            If the `start_date_time` is out of range for the series.</span>
+<span class="sd">            If the `start_date_time`is larger than the last measurement's date_time.</span>
 <span class="sd">        IndexError</span>
 <span class="sd">            If the `start_index` is out of range for the series.</span>
 <span class="sd">        """</span>
@@ -287,16 +287,13 @@
                     <span class="o">+</span> <span class="sa">f</span><span class="s2">"is </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">measurements</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
 
-        <span class="c1"># Check that the start_date_time is within the range of the series.</span>
+        <span class="c1"># Check that the start_date_time is larger than the last measurement's date_time.</span>
         <span class="k">if</span> <span class="p">(</span>
             <span class="n">start_date_time</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-            <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">measurements</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">date_time</span>
-            <span class="o">&lt;=</span> <span class="n">start_date_time</span>
-            <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">measurements</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date_time</span>
+            <span class="ow">and</span> <span class="ow">not</span> <span class="n">start_date_time</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">measurements</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date_time</span>
         <span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"start_date_time = </span><span class="si">{</span><span class="n">start_date_time</span><span class="si">}</span><span class="s2"> is out of range for the series. "</span>
-                <span class="o">+</span> <span class="sa">f</span><span class="s2">"Valid range is </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">measurements</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">date_time</span><span class="si">}</span><span class="s2"> to "</span>
+                <span class="sa">f</span><span class="s2">"start_date_time = </span><span class="si">{</span><span class="n">start_date_time</span><span class="si">}</span><span class="s2"> is larger than the last measurement's date_time "</span>
                 <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">measurements</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">date_time</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
 
